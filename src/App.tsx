@@ -4,6 +4,7 @@ import { Sidebar } from "./components/Sidebar";
 import { ChatMessage } from "./components/ChatMessage";
 import { ChatInput } from "./components/ChatInput";
 import { lazy, Suspense } from "react";
+
 const DeleteModal = lazy(() =>
   import("./components/DeleteModal").then((module) => ({
     default: module.DeleteModal,
@@ -11,7 +12,7 @@ const DeleteModal = lazy(() =>
 );
 
 export default function App() {
-  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const [isSidebarOpen, setIsSidebarOpen] = useState(window.innerWidth > 768);
   const [deleteTarget, setDeleteTarget] = useState<{
     id: string;
     title: string;
@@ -91,8 +92,9 @@ export default function App() {
         <header className="h-16 flex items-center justify-between px-4 shrink-0 transition-all border-b border-white/5">
           <div className="flex items-center gap-2">
             <button
-              onClick={() => setIsSidebarOpen(true)}
-              className="md:hidden p-2 -ml-2 text-gray-400 hover:text-white rounded-lg glass-button outline-none focus:ring-2 focus:ring-brand-500"
+              onClick={() => setIsSidebarOpen(!isSidebarOpen)}
+              className="p-2 -ml-2 text-gray-400 hover:text-white rounded-lg hover:bg-white/5 outline-none focus:ring-2 focus:ring-brand-500 transition-colors"
+              aria-label={isSidebarOpen ? "Close sidebar" : "Open sidebar"}
             >
               <svg
                 className="w-5 h-5"
@@ -108,7 +110,8 @@ export default function App() {
                 ></path>
               </svg>
             </button>
-            <span className="text-sm font-medium text-gray-400 ml-2 truncate">
+
+            <span className="text-sm font-medium text-gray-300 ml-2 truncate">
               {activeConversation?.title || "AI Chat"}
             </span>
           </div>

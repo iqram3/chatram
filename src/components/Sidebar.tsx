@@ -34,8 +34,8 @@ export function Sidebar({
 
       <aside
         className={cn(
-          "fixed md:static inset-y-0 left-0 z-50 w-[280px] glass-panel border-r border-white/5 flex flex-col transition-transform duration-300 ease-[cubic-bezier(0.2,0.8,0.2,1)]",
-          isOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0",
+          "fixed md:absolute inset-y-0 left-0 z-50 w-[280px] glass-panel border-r border-white/5 flex flex-col transition-transform duration-300 ease-[cubic-bezier(0.2,0.8,0.2,1)]",
+          isOpen ? "translate-x-0" : "-translate-x-full",
         )}
         aria-label="Sidebar"
       >
