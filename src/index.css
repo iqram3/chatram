@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+@layer components {
+  .chat-bubble-container {
+    /* ... your existing styles ... */
+    content-visibility: auto; 
+    contain-intrinsic-size: 100px; 
+  }
+}
+
+@theme {
+  --color-brand-500: #10a37f;
+  --color-brand-600: #0d8a6a;
+  --color-glass-border: rgba(255, 255, 255, 0.08);
+  --color-glass-bg: rgba(22, 22, 24, 0.65);
+  --color-glass-hover: rgba(255, 255, 255, 0.05);
+}
+
+@layer base {
+  html, body {
+    @apply h-full antialiased text-white overflow-hidden;
+    /* Modern dark gradient background */
+    background: radial-gradient(circle at 15% 50%, rgba(16, 163, 127, 0.15), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(59, 130, 246, 0.15), transparent 25%),
+                #09090b;
+  }
+  
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { @apply bg-white/10 rounded-full hover:bg-white/20; }
+}
+
+@layer utilities {
+  /* The Liquid Glass Effect */
+  .glass-panel {
+    @apply bg-[var(--color-glass-bg)] backdrop-blur-xl border border-[var(--color-glass-border)] shadow-2xl;
+  }
+  .glass-button {
+    @apply hover:bg-[var(--color-glass-hover)] transition-all duration-200 active:scale-95;
+  }
+}
+
+/* Markdown Typography */
+.prose-chat { @apply text-[15px] leading-relaxed break-words text-gray-200; }
+.prose-chat p { @apply mb-3 last:mb-0; }
+.prose-chat ul { @apply list-disc pl-5 mb-3; }
+.prose-chat ol { @apply list-decimal pl-5 mb-3; }
+.prose-chat li { @apply mb-1; }
+.prose-chat strong { @apply font-semibold text-white; }
+.prose-chat a { @apply text-brand-500 underline hover:text-brand-600; }
+.prose-chat code { @apply bg-black/40 border border-white/10 px-1.5 py-0.5 rounded text-[13px] font-mono text-brand-500; }
+.prose-chat pre { @apply bg-black/40 border border-white/10 rounded-lg p-4 overflow-x-auto mb-3; }
+.prose-chat pre code { @apply bg-transparent border-none p-0 text-gray-300; }
