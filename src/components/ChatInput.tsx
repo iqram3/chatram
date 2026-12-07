@@ -384,7 +384,7 @@ export function ChatInput({
           )}
         </form>
 
-        <div className="text-center text-[11px] text-gray-400 mt-3 font-medium">
+        <div className="text-center text-[11px] text-gray-500 mt-3 font-medium">
           AI can make mistakes. Consider verifying important information.
         </div>
       </div>

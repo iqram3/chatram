@@ -1,23 +1,8 @@
 import { useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-
 import { PrismLight as SyntaxHighlighter } from "react-syntax-highlighter";
-import tsx from "react-syntax-highlighter/dist/esm/languages/prism/tsx";
-import typescript from "react-syntax-highlighter/dist/esm/languages/prism/typescript";
-import javascript from "react-syntax-highlighter/dist/esm/languages/prism/javascript";
-import css from "react-syntax-highlighter/dist/esm/languages/prism/css";
-import bash from "react-syntax-highlighter/dist/esm/languages/prism/bash";
-import json from "react-syntax-highlighter/dist/esm/languages/prism/json";
 import { vscDarkPlus } from "react-syntax-highlighter/dist/esm/styles/prism";
-
-// Register the languages
-SyntaxHighlighter.registerLanguage("tsx", tsx);
-SyntaxHighlighter.registerLanguage("typescript", typescript);
-SyntaxHighlighter.registerLanguage("javascript", javascript);
-SyntaxHighlighter.registerLanguage("css", css);
-SyntaxHighlighter.registerLanguage("bash", bash);
-SyntaxHighlighter.registerLanguage("json", json);
 import type { Message } from "../types";
 import { cn } from "../lib/utils";
 
@@ -93,7 +78,7 @@ export function ChatMessage({
           {hasImage && (
             <img
               src={message.imageUrl}
-              alt="User uploaded attachment" // Always provide meaningful alt text
+              alt="User attachment"
               className="max-w-[250px] md:max-w-[300px] max-h-[300px] object-contain rounded-xl mb-1"
             />
           )}
@@ -123,7 +108,7 @@ export function ChatMessage({
                       if (!inline && match) {
                         return (
                           <div className="relative group/code my-4 rounded-lg overflow-hidden border border-white/10 bg-[#1e1e1e]">
-                            <div className="flex items-center justify-between px-4 py-2 bg-[#2d2d2d] text-xs text-gray-400">
+                            <div className="flex items-center justify-between px-4 py-2 bg-[#2d2d2d] text-xs text-gray-300">
                               <span>{match[1]}</span>
                               <button
                                 onClick={() => handleCopyCode(codeString)}
@@ -163,27 +148,28 @@ export function ChatMessage({
           </div>
         </div>
 
-        {/* Model Badge */}
+        {/* Model Badge - Increased contrast from text-gray-500 to text-gray-400 */}
         {!isUser && message.modelName && (
           <div className="mt-1.5 flex items-center gap-1.5 px-1">
-            <span className="w-1.5 h-1.5 rounded-full bg-brand-500/50"></span>
-            <span className="text-[10px] text-gray-500 font-mono tracking-tight">
+            <span className="w-1.5 h-1.5 rounded-full bg-brand-500/80"></span>
+            <span className="text-[10px] text-gray-400 font-mono tracking-tight">
               {message.modelName}
             </span>
           </div>
         )}
 
-        {/* Actions */}
+        {/* Actions - Visible always on mobile, hover on desktop */}
         {!isTyping && message.content && (
           <div
             className={cn(
-              "flex items-center gap-2 mt-2 transition-opacity duration-200 opacity-0 group-hover:opacity-100 focus-within:opacity-100",
+              "flex items-center gap-2 mt-2 transition-opacity duration-200",
+              "opacity-100 md:opacity-0 md:group-hover:opacity-100 focus-within:opacity-100",
               isUser ? "justify-end" : "justify-start",
             )}
           >
             <button
               onClick={handleCopy}
-              className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs text-gray-400 hover:text-white bg-white/5 hover:bg-white/10 rounded-md border border-transparent hover:border-white/10 transition-all outline-none focus:ring-2 focus:ring-brand-500"
+              className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs text-gray-400 hover:text-white bg-white/5 hover:bg-white/10 rounded-md transition-all"
             >
               {copied ? "Copied!" : "Copy"}
             </button>
@@ -191,7 +177,7 @@ export function ChatMessage({
             {!isUser && onRegenerate && (
               <button
                 onClick={onRegenerate}
-                className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs text-gray-400 hover:text-white bg-white/5 hover:bg-white/10 rounded-md border border-transparent hover:border-white/10 transition-all outline-none focus:ring-2 focus:ring-brand-500"
+                className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs text-gray-400 hover:text-white bg-white/5 hover:bg-white/10 rounded-md transition-all"
               >
                 Regenerate
               </button>
